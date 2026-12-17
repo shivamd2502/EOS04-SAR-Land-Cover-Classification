@@ -1,0 +1,103 @@
+{
+  "scene": "03JUN2026",
+  "grid": "10201 x 10301 px, 18 m, EPSG:32643",
+  "total_pixels": 105080501,
+  "labelled_pixels": 58516856,
+  "ignored_pixels": 46563645,
+  "worldcover_codes_on_valid_pixels": {
+    "10": {
+      "name": "Tree cover",
+      "pixels": 31500451,
+      "percent": 53.831
+    },
+    "20": {
+      "name": "Shrubland",
+      "pixels": 1045844,
+      "percent": 1.787
+    },
+    "30": {
+      "name": "Grassland",
+      "pixels": 5406519,
+      "percent": 9.239
+    },
+    "40": {
+      "name": "Cropland",
+      "pixels": 16050946,
+      "percent": 27.43
+    },
+    "50": {
+      "name": "Built-up",
+      "pixels": 2550170,
+      "percent": 4.358
+    },
+    "60": {
+      "name": "Bare / sparse vegetation",
+      "pixels": 504919,
+      "percent": 0.863
+    },
+    "70": {
+      "name": "Snow and ice",
+      "pixels": 303642,
+      "percent": 0.519
+    },
+    "80": {
+      "name": "Permanent water",
+      "pixels": 876360,
+      "percent": 1.498
+    },
+    "90": {
+      "name": "Herbaceous wetland",
+      "pixels": 107,
+      "percent": 0.0
+    },
+    "100": {
+      "name": "Moss and lichen",
+      "pixels": 277898,
+      "percent": 0.475
+    }
+  },
+  "classes": {
+    "Forest": {
+      "id": 0,
+      "pixels": 31500451,
+      "percent_of_labelled": 53.831,
+      "area_km2": 10206.1
+    },
+    "Low vegetation": {
+      "id": 1,
+      "pixels": 6730261,
+      "percent_of_labelled": 11.501,
+      "area_km2": 2180.6
+    },
+    "Cropland": {
+      "id": 2,
+      "pixels": 16050946,
+      "percent_of_labelled": 27.43,
+      "area_km2": 5200.5
+    },
+    "Built-up": {
+      "id": 3,
+      "pixels": 2550170,
+      "percent_of_labelled": 4.358,
+      "area_km2": 826.3
+    },
+    "Bare / sparse": {
+      "id": 4,
+      "pixels": 504919,
+      "percent_of_labelled": 0.863,
+      "area_km2": 163.6
+    },
+    "Snow and ice": {
+      "id": 5,
+      "pixels": 303642,
+      "percent_of_labelled": 0.519,
+      "area_km2": 98.4
+    },
+    "Water": {
+      "id": 6,
+      "pixels": 876467,
+      "percent_of_labelled": 1.498,
+      "area_km2": 284.0
+    }
+  }
+}

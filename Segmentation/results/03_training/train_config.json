@@ -1,0 +1,34 @@
+{
+  "epochs": 40,
+  "iters": 250,
+  "batch": 12,
+  "lr": 0.0005,
+  "workers": 4,
+  "smoke": false,
+  "crop": 256,
+  "class_weights": [
+    0.22,
+    0.4877,
+    0.3058,
+    0.7485,
+    1.7488,
+    2.1941,
+    1.295
+  ],
+  "classes": [
+    "Forest",
+    "Low vegetation",
+    "Cropland",
+    "Built-up",
+    "Bare / sparse",
+    "Snow and ice",
+    "Water"
+  ],
+  "channels": [
+    "HH_sigma0_dB",
+    "HV_sigma0_dB",
+    "HH_minus_HV_dB",
+    "LIA_deg"
+  ],
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU"
+}

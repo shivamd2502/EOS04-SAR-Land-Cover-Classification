@@ -1,18 +1,32 @@
-# This folder also holds ~33 GB of SAR data, patches, models and the venv.
-# Whitelist approach: ignore everything at the root, then allow only the repository content.
+# D:\ISRO_14 also holds ~35 GB of SAR data, patches, models and the shared venv (sar_env).
+# Whitelist approach: ignore everything, then allow only the repository content.
 /*
 !/.gitignore
 !/.gitattributes
 !/README.md
 !/requirements.txt
-!/scripts/
-!/results/
-!/docs/
-!/archive/
+!/Classification/
+!/Segmentation/
+
+# Classification project (patch classifier, steps 01-08)
+/Classification/*
+!/Classification/README.md
+!/Classification/requirements.txt
+!/Classification/scripts/
+!/Classification/results/
+!/Classification/docs/
+!/Classification/archive/
+
+# Segmentation project (WorldCover-supervised U-Net)
+/Segmentation/*
+!/Segmentation/README.md
+!/Segmentation/scripts/
+!/Segmentation/results/
 
 __pycache__/
 *.pyc
 *.pth
+*.npy
 .ipynb_checkpoints/
 Thumbs.db
 .DS_Store
