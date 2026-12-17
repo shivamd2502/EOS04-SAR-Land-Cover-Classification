@@ -1,0 +1,20 @@
+# EOS-04 SAR land-cover pipeline (tested: Windows 11, Python 3.12.1)
+# GPU: install torch/torchvision first from https://pytorch.org (used: 2.5.1 / 0.20.1 + CUDA 12.1)
+torch>=2.5
+torchvision>=0.20
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+matplotlib>=3.9
+seaborn>=0.13
+pillow>=10.0
+tqdm>=4.66
+rasterio>=1.4          # GeoTIFF I/O (calibration, composites, prediction maps)
+geopandas>=1.0         # patch shapefiles for QGIS
+shapely>=2.0
+pyproj>=3.6
+
+# optional
+# label-studio-sdk     # archive/v1 mask conversion
+# pystac-client planetary-computer   # Sentinel-2 NDVI check in validate_autolabels.py

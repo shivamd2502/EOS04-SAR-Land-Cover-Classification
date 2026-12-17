@@ -1,0 +1,82 @@
+{
+  "block": 1024,
+  "grid": [
+    11,
+    10
+  ],
+  "shape": [
+    10301,
+    10201
+  ],
+  "split_names": [
+    "train",
+    "val",
+    "test"
+  ],
+  "selection_score": 0.4144054907541408,
+  "norm": {
+    "HH_sigma0_dB": {
+      "mean": -9.408076286315918,
+      "std": 3.7762398719787598
+    },
+    "HV_sigma0_dB": {
+      "mean": -16.71076011657715,
+      "std": 3.564990282058716
+    },
+    "HH_minus_HV_dB": {
+      "mean": 7.302683353424072,
+      "std": 3.8094236850738525
+    },
+    "LIA_deg": {
+      "mean": 43.02608108520508,
+      "std": 9.952022552490234
+    }
+  },
+  "channels": [
+    "HH_sigma0_dB",
+    "HV_sigma0_dB",
+    "HH_minus_HV_dB",
+    "LIA_deg"
+  ],
+  "per_split": {
+    "train": {
+      "blocks": 60,
+      "labelled_pixels": 40714530,
+      "class_percent": {
+        "Forest": 53.69,
+        "Low vegetation": 10.93,
+        "Cropland": 27.79,
+        "Built-up": 4.64,
+        "Bare / sparse": 0.85,
+        "Snow and ice": 0.54,
+        "Water": 1.55
+      }
+    },
+    "val": {
+      "blocks": 13,
+      "labelled_pixels": 7899934,
+      "class_percent": {
+        "Forest": 52.77,
+        "Low vegetation": 13.71,
+        "Cropland": 26.18,
+        "Built-up": 4.43,
+        "Bare / sparse": 0.89,
+        "Snow and ice": 0.3,
+        "Water": 1.71
+      }
+    },
+    "test": {
+      "blocks": 14,
+      "labelled_pixels": 9715237,
+      "class_percent": {
+        "Forest": 54.98,
+        "Low vegetation": 12.1,
+        "Cropland": 27.13,
+        "Built-up": 3.18,
+        "Bare / sparse": 0.89,
+        "Snow and ice": 0.6,
+        "Water": 1.12
+      }
+    }
+  }
+}

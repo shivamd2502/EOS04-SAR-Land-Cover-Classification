@@ -1,0 +1,43 @@
+{'Forest': 1381736, 'Low vegetation': 281391, 'Cropland': 707045, 'Built-up': 118272, 'Bare / sparse': 21809, 'Snow and ice': 13880, 'Water': 39525}
+class weights {'Forest': np.float64(0.22), 'Low vegetation': np.float64(0.49), 'Cropland': np.float64(0.31), 'Built-up': np.float64(0.75), 'Bare / sparse': np.float64(1.75), 'Snow and ice': np.float64(2.19), 'Water': np.float64(1.3)}
+epoch   1  loss 2.4809  val OA 0.6511  mIoU 0.2717  mF1 0.3578  (81s)  * best
+epoch   2  loss 2.1215  val OA 0.7098  mIoU 0.3618  mF1 0.4664  (42s)  * best
+epoch   3  loss 1.8234  val OA 0.6802  mIoU 0.3138  mF1 0.4482  (39s)
+epoch   4  loss 1.6831  val OA 0.5902  mIoU 0.3423  mF1 0.4572  (39s)
+epoch   5  loss 1.6038  val OA 0.7140  mIoU 0.3735  mF1 0.4868  (43s)  * best
+epoch   6  loss 1.4861  val OA 0.7119  mIoU 0.4154  mF1 0.5590  (40s)  * best
+epoch   7  loss 1.3802  val OA 0.7372  mIoU 0.4298  mF1 0.5684  (41s)  * best
+epoch   8  loss 1.3504  val OA 0.7284  mIoU 0.4130  mF1 0.5383  (40s)
+epoch   9  loss 1.3285  val OA 0.7206  mIoU 0.4145  mF1 0.5546  (38s)
+epoch  10  loss 1.3086  val OA 0.7308  mIoU 0.4270  mF1 0.5536  (43s)
+epoch  11  loss 1.2741  val OA 0.7459  mIoU 0.4517  mF1 0.5912  (44s)  * best
+epoch  12  loss 1.2454  val OA 0.7422  mIoU 0.4217  mF1 0.5474  (43s)
+epoch  13  loss 1.2270  val OA 0.7417  mIoU 0.4422  mF1 0.5775  (41s)
+epoch  14  loss 1.2246  val OA 0.7525  mIoU 0.4840  mF1 0.6328  (41s)  * best
+epoch  15  loss 1.1872  val OA 0.7511  mIoU 0.4654  mF1 0.6104  (39s)
+epoch  16  loss 1.1762  val OA 0.7451  mIoU 0.4749  mF1 0.6208  (38s)
+epoch  17  loss 1.1716  val OA 0.7448  mIoU 0.4709  mF1 0.6152  (39s)
+epoch  18  loss 1.1436  val OA 0.7469  mIoU 0.4545  mF1 0.5936  (39s)
+epoch  19  loss 1.1124  val OA 0.7584  mIoU 0.4838  mF1 0.6301  (43s)
+epoch  20  loss 1.1215  val OA 0.7338  mIoU 0.4522  mF1 0.5938  (42s)
+epoch  21  loss 1.1022  val OA 0.7351  mIoU 0.4666  mF1 0.6116  (39s)
+epoch  22  loss 1.1138  val OA 0.7548  mIoU 0.4756  mF1 0.6211  (39s)
+epoch  23  loss 1.1025  val OA 0.7535  mIoU 0.4411  mF1 0.5684  (39s)
+epoch  24  loss 1.0512  val OA 0.7464  mIoU 0.4856  mF1 0.6339  (38s)  * best
+epoch  25  loss 1.0431  val OA 0.7606  mIoU 0.4896  mF1 0.6363  (39s)  * best
+epoch  26  loss 1.0474  val OA 0.7601  mIoU 0.4722  mF1 0.6143  (39s)
+epoch  27  loss 1.0261  val OA 0.7594  mIoU 0.4821  mF1 0.6270  (39s)
+epoch  28  loss 1.0066  val OA 0.7557  mIoU 0.4838  mF1 0.6301  (39s)
+epoch  29  loss 1.0260  val OA 0.7635  mIoU 0.4866  mF1 0.6316  (40s)
+epoch  30  loss 1.0055  val OA 0.7534  mIoU 0.4868  mF1 0.6337  (38s)
+epoch  31  loss 1.0167  val OA 0.7615  mIoU 0.4956  mF1 0.6419  (39s)  * best
+epoch  32  loss 1.0038  val OA 0.7649  mIoU 0.4956  mF1 0.6410  (41s)
+epoch  33  loss 1.0054  val OA 0.7613  mIoU 0.4986  mF1 0.6454  (40s)  * best
+epoch  34  loss 0.9850  val OA 0.7666  mIoU 0.4936  mF1 0.6388  (39s)
+epoch  35  loss 0.9871  val OA 0.7650  mIoU 0.4925  mF1 0.6382  (40s)
+epoch  36  loss 0.9800  val OA 0.7652  mIoU 0.4988  mF1 0.6450  (39s)  * best
+epoch  37  loss 0.9684  val OA 0.7655  mIoU 0.4952  mF1 0.6414  (39s)
+epoch  38  loss 0.9878  val OA 0.7662  mIoU 0.4972  mF1 0.6436  (39s)
+epoch  39  loss 0.9848  val OA 0.7691  mIoU 0.4986  mF1 0.6446  (39s)
+epoch  40  loss 0.9787  val OA 0.7678  mIoU 0.4983  mF1 0.6443  (39s)
+best val mIoU 0.4988
