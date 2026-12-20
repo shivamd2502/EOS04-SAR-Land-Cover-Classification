@@ -32,7 +32,7 @@ What this script produces
 Key comparison logic
 ---------------------
 256x256 model  →  997 patches,  200 val,  best val_acc = 93.5%  (epoch 66)
-128x128 model  →  3894 patches, 779 val,  best val_acc = 91.1%  (epoch 16)
+128x128 model  →  3894 patches, 779 val,  best val_acc = 91.3%  (epoch 82)
 
 The raw val_acc numbers are NOT directly comparable because:
   - Different val set sizes (200 vs 779)
@@ -40,7 +40,8 @@ The raw val_acc numbers are NOT directly comparable because:
   - 128 model has 4 classes declared but only 3 present (Unclear = 0 samples)
     → macro avg is artificially low (0.68) due to Unclear class dragging it down
 
-This script accounts for all of that and gives a fair comparison.
+This script reports both models side by side; it does not remove these differences.
+Both are earlier pre-L2B models. Current L2B results are in docs/RESULTS.md.
 
 Usage
 -----
@@ -240,7 +241,7 @@ def plot_confusion_matrices(r256: dict, r128: dict, out_dir: str) -> None:
             axes,
             [r256, r128],
             ["256×256 patches  (997 total, val_acc=93.5%)",
-             "128×128 patches  (3894 total, val_acc=91.1%)"]):
+             "128×128 patches  (3894 total, val_acc=91.3%)"]):
 
         cm = np.array(result["confusion_matrix"])
         # normalise to percentage
@@ -536,7 +537,7 @@ def print_verdict(r256: dict, r128: dict) -> pd.DataFrame:
     print(f"  └─────────────────────────────────────────────────────────────┘")
     print(f"\n  KEY INSIGHTS from 100-epoch comparison:")
     print(f"  • 256 val set = 200 patches  vs  128 val set = 779 patches")
-    print(f"    128's 91.3% on 779 samples is statistically more reliable")
+    print(f"    128's 91.3% on 779 samples has a smaller sampling error")
     print(f"    than 256's 93.5% on only 200 samples.")
     print(f"  • 128 Urban recall=0.98 vs 256 Urban recall=0.97 — 128")
     print(f"    correctly identifies more urban pixels across the scene.")

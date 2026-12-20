@@ -9,7 +9,7 @@ The repository has two projects that share one Python environment:
 | Folder | Task | Output |
 |---|---|---|
 | [`Classification/`](Classification/README.md) | radiometric calibration (ISRO eqs. 1–15), RGB composites, **patch classification** with EfficientNet-B0 + SAR-feature MLP (3 classes from HH/HV-ratio rules), DEM ablation | one class per 1.2–4.6 km patch, GeoTIFF maps |
-| [`Segmentation/`](Segmentation/README.md) | **pixel-level semantic segmentation**: ResNet-34 U-Net trained against an independent ground truth (ESA WorldCover 2021), 7 classes, spatial block split | one class per 18 m pixel, GeoTIFF map |
+| [`Segmentation/`](Segmentation/README.md) | **pixel-level semantic segmentation**: ResNet-34 U-Net trained against independent reference labels (ESA WorldCover 2021, itself about 75 % accurate), 7 classes, spatial block split | one class per 18 m pixel, GeoTIFF map |
 
 Segmentation reads the calibrated σ⁰ rasters and the L2B incidence-angle and layover/shadow
 masks produced by the Classification pipeline (`Classification/data/...`), so Classification

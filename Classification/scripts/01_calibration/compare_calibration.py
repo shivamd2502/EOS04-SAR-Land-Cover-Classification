@@ -221,12 +221,13 @@ def pixel_difference_stats(isro_db: np.ndarray, generic_db: np.ndarray) -> None:
 
     # Explain why the bias exists
     expected_bias_approx = (
-        "  WHY: EOS-04 DN is Beta0-referenced, not Sigma0-referenced.\n"
+        "  WHY: EOS-04 Level-2B DN is terrain-normalised Gamma0, not Sigma0.\n"
+        "  (Level-2A DN is Beta0.)\n"
         "  The generic pipeline mis-applies sin(scene_centre_incidence) once\n"
-        "  but uses the same Kcal; the ISRO pipeline correctly converts Beta0\n"
-        "  → Sigma0 per pixel using the local incidence angle.\n"
-        "  A non-zero mean bias here directly proves the generic approach\n"
-        "  introduces a systematic error across the swath.\n"
+        "  but uses the same Kcal; the ISRO pipeline converts Gamma0\n"
+        "  → Sigma0 per pixel using the local area and incidence angle.\n"
+        "  A non-zero mean bias here is the systematic difference\n"
+        "  between the generic and the ISRO-documented chain.\n"
     )
     print(expected_bias_approx)
 

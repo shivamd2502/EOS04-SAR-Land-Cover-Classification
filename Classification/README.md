@@ -124,7 +124,7 @@ The scripts use the project root `BASE_DIR = r"D:\ISRO_14\Classification"` and r
 Clone to `D:\ISRO_14`, or edit `BASE_DIR` at the top of each script. Run them from
 `D:\ISRO_14\Classification` in folder order (01 → 08). Step 08 here is the first pixel-level
 experiment (U-Net on HH/HV-threshold pseudo-masks); the full segmentation work with an
-independent ground truth is in [`../Segmentation`](../Segmentation/README.md). The data layout and where to get the EOS-04 products are
+independent WorldCover reference (ESA) is in [`../Segmentation`](../Segmentation/README.md). The data layout and where to get the EOS-04 products are
 described in [docs/DATA.md](docs/DATA.md).
 
 Tested environment: Windows 11, Python 3.12.1, PyTorch 2.5.1 + CUDA 12.1, NVIDIA RTX 3050 Laptop GPU.
