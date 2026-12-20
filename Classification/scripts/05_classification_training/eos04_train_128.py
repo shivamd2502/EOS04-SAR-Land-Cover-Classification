@@ -23,7 +23,7 @@ WHY 128 instead of 256?
   - 128x128 patch = 2.3 km x 2.3 km  (vs 4.6 km for 256x256)
   - Smaller patches capture finer land-cover boundaries
   - ~4x more patches from the same scene → more training data
-  - Better precision on mixed/urban boundary pixels
+  (Result: no measurable gain. 93.99 % here, against 94.50 % at 256 px.)
   - Model still resizes to 224x224 internally — no architecture change
 
 Algorithm is IDENTICAL to eos04_train.py.

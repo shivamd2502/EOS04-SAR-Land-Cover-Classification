@@ -14,6 +14,8 @@
 # WHAT IT PRODUCES
 #   A printed table of differences / physical-validity checks and a difference
 #   GeoTIFF in --output-dir (not kept in this repository).
+#   NOTE: the project's Sigma0 was also made without noise-bias subtraction, so
+#   that step does not contribute to the differences found here.
 #   Overview of all steps: README.md and docs/PIPELINE.md
 # ============================================================================
 """
@@ -101,7 +103,7 @@ def generic_3step_sigma0(dn: np.ndarray, kcal_db: float,
     This is wrong for EOS-04 because:
       (a) EOS-04 DN is Beta0-referenced, not Sigma0-referenced
       (b) incidence angle across a 160 km MRS swath varies by ~5-10°
-      (c) no noise bias removal degrades low-backscatter pixels
+    Noise-bias subtraction is optional and was not applied to the project data either.
     """
     kcal_lin = kcal_linear_from_db(kcal_db)
     dn_sq = dn.astype(np.float64) ** 2          # Step 1: no noise-bias removal

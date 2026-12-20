@@ -254,8 +254,8 @@ def water_body_check(hh_db: np.ndarray, label: str,
                       threshold_db: float = -18.0) -> None:
     """
     Water bodies should appear as very dark pixels in HH σ⁰ (< -18 dB).
-    If noise bias was NOT removed, water pixels are artificially lifted
-    and may not reach the water threshold.
+    This is only a plausibility check. Noise bias was not subtracted from the
+    project data, which slightly lifts the darkest pixels.
     """
     v = hh_db[np.isfinite(hh_db)]
     if v.size == 0:
@@ -264,7 +264,7 @@ def water_body_check(hh_db: np.ndarray, label: str,
     print(f"\n  [{label}] Pixels below {threshold_db} dB (likely water/shadow): "
           f"{pct_water:.2f}%")
     if pct_water > 1:
-        print(f"  ✓ Water bodies are clearly dark — noise bias removal is effective.")
+        print(f"  ✓ Dark pixels (water or shadow) are present, as expected.")
     else:
         print(f"  ~ Very few dark pixels — check if scene covers mostly land.")
 
@@ -400,7 +400,7 @@ def main(argv=None):
                       "OLD HH (DN, no calibration, no noise-bias removal)",
                       threshold_db=-18.0)
     water_body_check(hh_s0_db,
-                      "NEW HH σ⁰ dB (calibrated, noise-bias removed)",
+                      "NEW HH σ⁰ dB (calibrated)",
                       threshold_db=-18.0)
 
     # ── summary ───────────────────────────────────────────────────────────

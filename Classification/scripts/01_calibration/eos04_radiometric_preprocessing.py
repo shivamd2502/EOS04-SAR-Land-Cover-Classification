@@ -8,9 +8,11 @@
 #   ARD product stores DN as terrain-normalised Gamma0 referenced to Beta0, so the
 #   generic Sentinel-1 / RISAT-1 "DN -> Sigma0" recipe is wrong for it. This file
 #   implements the calibration exactly as written in the ISRO SAC document
-#   "EOS-04 Data Products Formats v1.2.5" (eqs. 1-15): noise-bias removal, Kcal
+#   "EOS-04 Data Products Formats v1.2.5" (eqs. 1-15): Kcal
 #   dB->linear, Beta0 / Sigma0 / Gamma0 with the per-pixel local incidence angle,
 #   layover/shadow masking, and "undo RTC" with the local illumination area.
+#   Noise-bias subtraction is optional (--apply-noise-bias) and was NOT used for
+#   the calibrated rasters behind the project results.
 #
 # WHAT IT PRODUCED IN THIS PROJECT
 #   Scene E04_SAR_MRS_03JUN2026 (MRS mode, 18 m, HH+HV, Himachal Pradesh) ->

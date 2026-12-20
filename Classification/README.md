@@ -9,7 +9,8 @@ into a **georeferenced land-cover map**:
 4. Full-scene inference to GeoTIFF.
 5. A **U-Net** pixel-level segmentation model.
 
-Classes: **Dense forest · Mixed vegetation · Urban**. Study scene: EOS-04 MRS acquisition of
+Classes: **Dense forest · Mixed vegetation · Urban**. The *Urban* class is mainly cultivated plain
+with settlements inside it, so it is not a built-up map. Study scene: EOS-04 MRS acquisition of
 **03 June 2026 over Himachal Pradesh, India**, obtained from ISRO's Bhoonidhi portal.
 
 Developed during a remote research internship on an ISRO EOS-04 SAR research project
@@ -23,10 +24,12 @@ Developed during a remote research internship on an ISRO EOS-04 SAR research pro
 
 * **Calibration follows the ISRO document.** Every equation comes from *EOS-04 Data Products Formats
   v1.2.5* (SAC/ISRO), eqs. 1–15:
-  * noise-bias removal;
   * β⁰ / σ⁰ / γ⁰ with the per-pixel local incidence angle;
   * layover/shadow mask;
   * undoing the Level-2B terrain normalisation.
+
+  The optional noise-bias subtraction is implemented (`--apply-noise-bias`) but was **not applied**
+  to the data behind the results here.
 
   See the [formulas](docs/EOS04_CALIBRATION_FORMULAS.md).
 * **Multi-input deep model.** EfficientNet-B0 image features (ImageNet transfer learning) are
@@ -85,15 +88,17 @@ architecture), only the MLP input changes:
 | B: SAR + DEM | + elevation, slope mean / std / max / p15 | 92.0 % |
 
 McNemar's test: χ² = 1.5, p = 0.22. On this scene the **DEM features gave no significant gain**.
+This test used a separately labelled patch set (validation: 141 / 36 / 23 patches per class), so its
+accuracies are not directly comparable with the patch-size table above.
 
 **U-Net segmentation** on 808 pixel-level pseudo-mask patches: validation mean IoU ≈ 0.94
-(the ground truth here is the HH/HV threshold rule, see below).
+(the reference masks here come from the HH/HV threshold rule, see below).
 
 <img src="docs/images/unet_example.png" width="900">
 
 **Label validation** (999 patches): the classes differ strongly in the SAR features.
 Kruskal–Wallis H = 842.7 for the HH/HV ratio (η² = 0.84) and H = 509.1 for HV (η² = 0.51),
-both with p < 10⁻¹⁰⁰.
+both with p < 10⁻¹⁰⁰. The ratio result is expected, because the ratio defines the labels.
 
 > **Read with care.** The labels come from HH/HV-ratio thresholds, not from an independent
 > land-cover map, and the HH/HV ratio is also a model input. The accuracies therefore measure

@@ -16,23 +16,23 @@
 #   saved for visual review.
 #
 #   CAVEAT: the labels were defined by thresholds on hh_hv_rat, so a large H for
-#   hh_hv_rat is expected by construction. The independent evidence is the
-#   separation in mean_r / mean_g and the visual montages. An external reference
+#   hh_hv_rat is expected by construction. The separation in
+#   mean_r / mean_g and the visual montages are weak support only, because both
+#   bands enter the rule through their ratio. An external reference
 #   (e.g. NDVI or a land-cover map) is still needed for a true accuracy check.
 #   Overview of all steps: README.md and docs/PIPELINE.md
 # ============================================================================
 """
 validate_autolabels.py
 ======================
-Validates the QGIS auto-labels (Dense_forest / Mix / Urban) using
-THREE independent methods so you can show your guide concrete proof
-that the labels are correct.
+Checks the QGIS auto-labels (Dense_forest / Mix / Urban) in three ways. Only
+Method 2 uses independent data, and it was not run for this project, so these
+checks do not prove that the labels are correct land cover.
 
 METHOD 1 — SAR Feature Separability Analysis
-  Proves that your 3 classes have statistically DISTINCT backscatter
+  Tests whether the 3 classes have statistically distinct backscatter
   signatures using box plots, histograms and ANOVA / Kruskal-Wallis test.
-  If the classes are well-separated in feature space, the labelling rule
-  was physically sound.
+  The HH/HV ratio must separate them, because it defines the labels.
 
 METHOD 2 — Sentinel-2 NDVI Cross-Validation
   Downloads a Sentinel-2 NDVI mosaic for your scene date via the
@@ -214,18 +214,17 @@ def method1_feature_separability(df: pd.DataFrame, out_dir: str) -> dict:
       - Kruskal-Wallis H-test (non-parametric ANOVA) per feature
       - Eta-squared effect size (how much variance is explained by class)
 
-    WHY THIS VALIDATES LABELS:
-    If Dense_forest, Mix and Urban have significantly different backscatter
-    distributions (p < 0.001), it means the HH/HV threshold rule captured
-    a real physical difference, not noise. High effect size (η² > 0.14)
-    means the class assignment explains most of the variance → good labels.
+    LIMIT: the labels are thresholds on hh_hv_rat, so its separation is expected
+    by construction. mean_r and mean_g enter the rule only through that ratio.
+    Significant results describe the classes; they do not validate them against
+    real land cover.
     """
     log.info("Method 1: SAR feature separability analysis ...")
 
     features = {
-        "hh_hv_rat": "HH/HV Ratio (dB) — key discriminator",
-        "mean_r":    "HH σ⁰ / Gamma0 (dB)",
-        "mean_g":    "HV σ⁰ / Gamma0 (dB)",
+        "hh_hv_rat": "HH/HV ratio (dB), defines the labels",
+        "mean_r":    "HH σ⁰ (dB)",
+        "mean_g":    "HV σ⁰ (dB)",
     }
 
     # check which feature columns exist
@@ -240,8 +239,7 @@ def method1_feature_separability(df: pd.DataFrame, out_dir: str) -> dict:
     if n_feat == 1:
         axes = axes.reshape(2, 1)
     fig.suptitle(
-        "Method 1 — SAR Feature Separability by Auto-Label Class\n"
-        "If boxes are well-separated → label thresholds captured real physics",
+        "SAR feature separability by rule-based class",
         fontsize=13, fontweight="bold")
 
     results = {}
@@ -348,8 +346,8 @@ def method1_feature_separability(df: pd.DataFrame, out_dir: str) -> dict:
 
     verdict = (
         "✓ ALL features show statistically significant separation (p<0.001).\n"
-        "  This proves the auto-label thresholds captured real physical\n"
-        "  differences in SAR backscatter between the 3 land-cover classes."
+        "  hh_hv_rat is separated by construction, since it defines the labels.\n"
+        "  This is not a check against independent land-cover data."
         if all_significant else
         "⚠ Some features are not significantly separated.\n"
         "  Consider reviewing the labelling thresholds."
@@ -698,9 +696,9 @@ def save_summary_report(m1_results: dict, m2_results: dict | None,
         lines += [
             "",
             "CONCLUSION: " + (
-                "✓ VALID — All SAR features are statistically distinct\n"
-                "  between the 3 classes (p<0.001, large effect size).\n"
-                "  The HH/HV threshold rule captured real physical differences."
+                "All SAR features differ between the 3 classes (p<0.001).\n"
+                "  hh_hv_rat does so by construction, since it defines the labels.\n"
+                "  This is not a check against independent land-cover data."
                 if all_sig else
                 "⚠ MIXED — Some features not fully separated. Review thresholds."
             )
@@ -740,20 +738,13 @@ def save_summary_report(m1_results: dict, m2_results: dict | None,
               "  method3_sample_Urban.png",
               "",
               "  If ≥85 out of 100 patches per class look visually correct",
-              "  → label quality is sufficient for classifier training.",
+              "  → the labels look plausible (a visual check, not an accuracy).",
               sep, "",
-              "HOW TO PRESENT TO YOUR GUIDE:",
-              "  1. Show method1_feature_separability.png",
-              "     → 'The 3 classes have statistically distinct backscatter",
-              "        (Kruskal-Wallis p<0.001, η²>0.14 = large effect size)'",
-              "  2. Show method2_ndvi_violin.png (if available)",
-              "     → 'Independent Sentinel-2 NDVI confirms Dense_forest has",
-              "        highest NDVI and Urban has lowest, matching labels'",
-              "  3. Show method3_sample_*.png",
-              "     → 'Visual inspection of 100 random patches per class'",
-              "  4. Show model accuracy (93.5% on 256×256 patches)",
-              "     → 'The classifier also independently validates the labels",
-              "        — if labels were random, accuracy would be 33%'",
+              "LIMITS:",
+              "  The classifier accuracy (94.50% at 256x256) measures agreement with",
+              "  this labelling rule. It does not validate the labels, because the",
+              "  HH/HV ratio that defines them is also a model input.",
+              "  'Urban' is mainly cultivated plain with settlements, not built-up land.",
               sep]
 
     report_path = os.path.join(out_dir, "validation_summary_report.txt")
@@ -826,14 +817,14 @@ def main():
     save_summary_report(m1, m2, df, args.output_dir)
 
     print(f"\nAll validation outputs saved to: {args.output_dir}")
-    print("  method1_feature_separability.png  ← show to guide")
+    print("  method1_feature_separability.png")
     print("  method1_anova_results.txt")
-    print("  method2_ndvi_violin.png           ← show to guide")
+    print("  method2_ndvi_violin.png         ")
     print("  method2_ndvi_stats.csv")
-    print("  method3_sample_Dense_forest.png   ← show to guide")
+    print("  method3_sample_Dense_forest.png ")
     print("  method3_sample_Mix.png")
     print("  method3_sample_Urban.png")
-    print("  validation_summary_report.txt     ← give this to guide")
+    print("  validation_summary_report.txt")
 
 
 if __name__ == "__main__":

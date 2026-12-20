@@ -44,7 +44,7 @@ where
 
 ---
 
-# 3. Noise Bias Removal
+# 3. Noise Bias Removal (optional; not applied in this project's results)
 
 If IMAGE_NOISE_BIAS is applied,
 
@@ -169,6 +169,9 @@ ScatteringArea
 ---
 
 # 10. Level-2B Terrain Normalized Gamma Naught (dB)
+
+For Level-2B, \(K_{cal}\) is the Beta0 constant (`Calibration_Constant_Beta0_*`, 67.14 dB for this
+scene), as specified in Section 6.3 of the ISRO document, not `Calibration_Constant_Gamma0_*`.
 
 Equation (9)
 
