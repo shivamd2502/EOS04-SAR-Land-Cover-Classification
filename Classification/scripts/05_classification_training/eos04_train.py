@@ -48,8 +48,9 @@ New script:
   - Patches filtered by use_flag == 1 (bad/edge patches excluded)
   - Supports training on ONE composite or ALL composites together
   - Radiometric features (mean_r, mean_g, hh_hv_rat, rvi_mean) added as
-    auxiliary inputs alongside the RGB image — improves accuracy because
+    auxiliary inputs alongside the RGB image, because
     these are calibrated physical values, not just visual appearance
+    (their separate effect on accuracy was not tested)
   - Multi-input model: CNN branch (image) + MLP branch (SAR features)
     → fused for final classification
 

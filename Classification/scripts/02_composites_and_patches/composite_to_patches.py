@@ -706,7 +706,8 @@ SHP attribute table (one row per patch)
   use_flag   : initialised to 1 (set to 0 in QGIS for patches to skip)
   label      : empty string — fill this in QGIS for the class name
 
-WHY THE DEM FIELDS MATTER (Urban vs Hilly-Rock confusion)
+OPTIONAL DEM FIELDS (Urban vs Hilly-Rock confusion)
+NOTE: the labels behind the reported results used the HH/HV ratio only; no slope rule was applied.
 -----------------------------------------------------------
 Radar layover on steep, sun/radar-facing slopes concentrates enormous
 backscatter energy into a handful of pixels, closely mimicking the
@@ -1421,7 +1422,7 @@ STEP 4 — Open the Attribute Table and fill in the "label" column
     (e.g. over clouds, at image edges, mixed land/water)
 
 ──────────────────────────────────────────────────────────────────────
-URBAN vs HILLY ROCK — why the DEM columns fix the misclassification
+URBAN vs HILLY ROCK — optional DEM check (not used for the reported labels)
 ──────────────────────────────────────────────────────────────────────
 Radar layover on steep terrain concentrates backscatter into a few
 pixels and mimics urban double-bounce (high hh_hv_rat). Real
