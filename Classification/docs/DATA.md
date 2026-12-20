@@ -24,7 +24,7 @@ data/
 
 | Folder | Content | Source |
 |---|---|---|
-| `data/00_input/raw/E04_SAR_MRS_03JUN2026_…/` | EOS-04 MRS Level-2B ARD: HH/HV GeoTIFF, `BAND_META.txt`, `*_lia.tif`, `*_mask.tif`, `*_area.tif` (scene centre N31.5° E76.8°) | [ISRO Bhoonidhi](https://bhoonidhi.nrsc.gov.in) |
+| `data/00_input/raw/E04_SAR_MRS_03JUN2026_…/` | EOS-04 MRS Level-2B ARD: HH/HV GeoTIFF, `BAND_META.txt`, `*_lia.tif`, `*_mask.tif`, `*_area.tif` (scene centre 31.38° N, 76.75° E) | [ISRO Bhoonidhi](https://bhoonidhi.nrsc.gov.in) |
 | `data/00_input/raw/E04_SAR_MRS_17MAY2026_…/` | second acquisition (not yet used for training) | Bhoonidhi |
 | `data/00_input/DEM/` (50 ZIPs) → `data/03_dem_terrain/DEM_TIFS/` | Copernicus DSM tiles covering the scene | Copernicus DEM (ESA) |
 | `docs/reference/EOS_04_Data_Products_Format_Document.pdf` | *EOS-04 Data Products Formats v1.2.5*, SAC/ISRO; marked "Security Classification: Un-Restricted" | SAC / ISRO |

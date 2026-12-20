@@ -583,6 +583,11 @@ STEP 5 — Save and export
   • This CSV has patch_id + label columns — feed directly into
     your classification training script
 
+NOTE: the thresholds below are general suggestions written before labelling.
+The rule actually used is HH/HV only (6.8 / 8.2 / 12.3 dB at 256 px), with no
+slope criterion; see docs/PIPELINE.md. The resulting "Urban" class is mainly
+cultivated plain with settlements.
+
 ──────────────────────────────────────────────────────────────────────
 WHICH COMPOSITE TO LABEL FOR WHICH CLASS
 ──────────────────────────────────────────────────────────────────────

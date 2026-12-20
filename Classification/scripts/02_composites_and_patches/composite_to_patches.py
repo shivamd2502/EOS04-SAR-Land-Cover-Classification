@@ -1439,6 +1439,11 @@ slp_p15 (percent of the patch's pixels with slope > 15°) is a quick
 hh_hv_rat is a strong Hills_Rural signal even when slp_mean alone is
 borderline.
 
+NOTE: the thresholds below are general suggestions written before labelling.
+The rule actually used is HH/HV only (6.8 / 8.2 / 12.3 dB at 256 px), with no
+slope criterion; see docs/PIPELINE.md. The resulting "Urban" class is mainly
+cultivated plain with settlements.
+
 ──────────────────────────────────────────────────────────────────────
 WHICH COMPOSITE TO LABEL FOR WHICH CLASS
 ──────────────────────────────────────────────────────────────────────

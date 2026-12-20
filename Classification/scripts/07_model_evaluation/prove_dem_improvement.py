@@ -19,24 +19,26 @@
 """
 prove_dem_improvement.py
 ========================
-Formally proves that adding DEM features (dem_mean, slp_mean, slp_std,
-slp_max, slp_p15) to the EOS-04 SAR classifier produces a statistically
-significant improvement over the model trained without DEM features.
+SUPERSEDED: this script does NOT show that DEM features help. It was meant to,
+but it compares hand-typed metrics of two unrelated runs, and its "with DEM" run
+used no DEM features. The controlled test (dem_ablation_study.py) found no
+significant difference: SAR only 94.0 %, SAR + DEM 92.0 %, p = 0.22.
+Kept only as a record; it stops at start-up unless --superseded is given.
 
-RESULTS BEING COMPARED
+NUMBERS TYPED INTO THIS SCRIPT (not a valid comparison)
 -----------------------
 Model A (without DEM): 4 SAR features
   mean_r, mean_g, hh_hv_rat, rvi_mean
   Best val_acc = 93.50%  (epoch 66)
   Urban Precision = 0.970  (3% false Urban predictions)
 
-Model B (with DEM): 4 SAR + 5 DEM features
+Model B (labelled "with DEM"; really the 4-feature SAR-only model EOS04_L2B)
   mean_r, mean_g, hh_hv_rat, rvi_mean,
   dem_mean, slp_mean, slp_std, slp_max, slp_p15
   Best val_acc = 94.50%  (epoch 54)
   Urban Precision = 1.000  (ZERO false Urban predictions)
 
-PROOF METHODS USED
+METHODS ATTEMPTED
 -------------------
 1.  Metric comparison table (all metrics side by side)
 2.  McNemar's test — statistical significance on paired patch predictions
@@ -62,6 +64,13 @@ from __future__ import annotations
 
 import os
 import sys
+
+if __name__ == "__main__":
+    if "--superseded" not in sys.argv:
+        sys.exit("Superseded: the comparison is invalid. Use dem_ablation_study.py "
+                 "(no significant DEM effect, p = 0.22). See docs/RESULTS.md section 2.")
+    sys.argv.remove("--superseded")
+
 import json
 import argparse
 import logging

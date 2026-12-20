@@ -28,6 +28,6 @@ Feature: mean_g
   Class stds  : {'Dense_forest': 1.525, 'Mix': 1.067, 'Urban': 1.305}
 
 ✓ ALL features show statistically significant separation (p<0.001).
-  This proves the auto-label thresholds captured real physical
-  differences in SAR backscatter between the 3 land-cover classes.
+  hh_hv_rat is separated by construction, since it defines the labels.
+  This is not a check against independent land-cover data.
 ============================================================

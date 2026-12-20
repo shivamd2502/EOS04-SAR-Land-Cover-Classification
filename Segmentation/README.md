@@ -56,7 +56,8 @@ The WorldCover codes are grouped into classes that dual-pol C-band can physicall
 | 6 | Water | 80, 90 | 1.5 % | specular, very low HH and HV |
 
 255 = ignored: layover (ISRO mask 16), shadow (64), outside the scene (0), no σ⁰ value.
-About 44 % of the footprint is ignored, mostly layover in the Himalayan relief.
+About 44 % of the raster is ignored: 24 % lies outside the imaged footprint, 17 % is layover and
+3 % shadow. Layover and shadow make up about 27 % of the imaged area.
 
 ### Spatial split
 
@@ -113,7 +114,7 @@ Training curves: `results/03_training/training_curves.png`, `history.csv`.
 
 * One scene, one date (June: no snow-cover dynamics, monsoon not started).
 * Labels are from another sensor (Sentinel-1/2) and year (2021), with ~3 WorldCover pixels per SAR pixel.
-* Layover/shadow (≈ 25 % of imaged pixels in the mountains) cannot be classified from SAR;
+* Layover/shadow (≈ 27 % of the imaged pixels) cannot be classified from SAR;
   `landcover_segmentation.tif` fills them from context, so use `*_reliable.tif` for analysis.
 * Thin features (roads, small streams, villages < 2 pixels) are smoothed out.
 

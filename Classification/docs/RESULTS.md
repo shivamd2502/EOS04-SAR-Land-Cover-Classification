@@ -29,6 +29,9 @@ artefacts" is not visible in accuracy: 224 px has the lowest value, 93.89 %.
 | F1 Dense forest / Mix / Urban | 0.979 / 0.829 / 0.880 | 0.965 / 0.765 / 0.875 |
 | Only this model correct | 5 | 1 |
 
+These labels differ from the 999-patch set in section 4 (validation: 141 / 36 / 23 per class), so the
+accuracies are not directly comparable with section 1.
+
 McNemar χ² = 1.5, p = 0.22: no significant difference, and the direction favours SAR-only.
 The separate DEM training run (`data/05_classification_training/models/EOS04_256_L2B_DEM`, 93.5 %, epoch 56) agrees with this.
 
@@ -57,7 +60,9 @@ prepares the inputs or features. The result is invalid until the script is debug
 | HH σ⁰ (mean_r) | 118.6 | 1.8e-26 | 0.117 |
 
 The classes were *defined* by HH/HV thresholds, so the first row is expected by construction.
-The HV and HH rows and the visual montages are the supporting evidence. The Sentinel-2 NDVI
+HV and HH enter the rule only through their ratio, so those rows are weak supporting evidence, not
+an independent check. *Urban* has the lowest mean HH (−8.2 dB) and HV (−17.3 dB). That is not the
+signature of dense built-up land: the class is mainly cultivated plain with settlements. The Sentinel-2 NDVI
 cross-check (method 2) was not run.
 
 ## 5. Full-scene maps (`results/06_scene_prediction/`)
@@ -85,16 +90,9 @@ cross-check (method 2) was not run.
 * **One scene, one random split.** Neighbouring patches can fall into train and val, so
   validation accuracy is likely optimistic. A spatially blocked split, or a second date
   (the 17 May 2026 scene is in `data/00_input/raw/`), would be a stronger test.
+* **Noise bias was not subtracted.** The code supports it (`--apply-noise-bias`), but the calibrated
+  rasters behind these results were made without it.
+* **No separate test set.** The best epoch is chosen on the same validation patches that are reported.
 * **RVI is constant.** `rvi_mean` is constant for OPT1 (mean 0, std 1e-6 in every
   `feature_stats.json`), so the "4 SAR features" are effectively 3.
 * **The DEM features of the 224 px model are all zero** (`data/05_classification_training/models/EOS04_224_L2B/feature_stats.json`).
-
-## 8. Paper drafts and resume (local files, not in this repository)
-
-| Statement | Status |
-|---|---|
-| APSCON draft: 94.50 % with 256 px patches, Kruskal–Wallis H = 842.7, η² = 0.844 | ✔ matches `results/` |
-| SAR.pdf draft: "incorporating DEM features achieves 93.5 % … McNemar's test confirming statistical significance of the terrain feature contribution" | ✘ The ablation gives p = 0.22, and SAR-only is 2 points better. 93.5 % is the DEM run's accuracy, but it is not an improvement. |
-| SAR.pdf draft: 224 px is the best configuration | ✘ not supported, see §1 |
-| Resume: 997 (256 px) and 3,894 (128 px) patches; 93.5 % and 91.3 % | These are the earlier pre-L2B runs. The current L2B runs have 999 / 3,910 patches and reach 94.50 % / 93.99 %. |
-| Resume: "classifying 6,320 SAR patches" | 6,320 is the approximate 128 px grid size. The saved 128 px prediction covers 4,941 valid patches. |

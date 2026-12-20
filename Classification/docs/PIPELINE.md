@@ -6,12 +6,12 @@ numbering (`00_input` holds the raw scenes and DEM ZIPs).
 
 | Step | Script | Input → output | Why |
 |---|---|---|---|
-| 01 | `eos04_radiometric_preprocessing.py` | `data/00_input/raw/<scene>/` (DN, BAND_META.txt, LIA, mask, area) → `data/01_calibration/calibrated_L2B/03JUN2026_HH|HV/*.tif` | DN are not physical. L2B stores terrain-normalised γ⁰ referenced to β⁰, so the ISRO equations are required. |
+| 01 | `eos04_radiometric_preprocessing.py` | `data/00_input/raw/<scene>/` (DN, BAND_META.txt, LIA, mask, area) → `data/01_calibration/calibrated_L2B/03JUN2026_HH|HV/*.tif` | DN are not physical. L2B stores terrain-normalised γ⁰, calibrated with the β⁰ constant (67.14 dB here), so the ISRO equations are required. The optional noise-bias subtraction was not applied. |
 | 01 | `compare_calibration.py` | ISRO σ⁰ vs a generic 3-step σ⁰ → difference table + GeoTIFF | Shows why the generic recipe is wrong for EOS-04 L2B. |
 | 02 | `generate_rgb_composites.py` | calibrated HH/HV → `data/02_composites_and_patches/composites_L2B/03JUN2026/*.tif`, `ALL_composites.png` | A pre-trained CNN needs 3 channels. OPT1 = (HH σ⁰, HV σ⁰, HH/HV). |
 | 02 | `composite_to_patches.py` (64/224/256 px, DEM stats), `composite_to_patches_128.py` | composite (+ `data/03_dem_terrain/DEM_TIFS/`) → `data/02_composites_and_patches/patches_<size>_L2B/03JUN2026/<composite>/patches/*.png` + `.shp` | Grid patches with per-patch SAR/DEM statistics for labelling in QGIS. |
 | 02 | `fix_exported_csv.py` | QGIS attribute-table CSV → `<composite>_labels_clean.csv` | Training scripts need clean headers without geometry. |
-| 03 | `collect_dem_tifs.py` | `data/00_input/DEM/*.zip` (Copernicus DSM) → `data/03_dem_terrain/DEM_TIFS/*.tif` | Terrain context for the hill/urban confusion caused by foreshortening. |
+| 03 | `collect_dem_tifs.py` | `data/00_input/DEM/*.zip` (Copernicus DSM) → `data/03_dem_terrain/DEM_TIFS/*.tif` | Optional terrain features, to test whether they reduce hill/urban confusion (no significant gain, see RESULTS). |
 | 04 | `validate_autolabels.py` | labelled patches → `data/04_label_validation/label_validation/` | Checks the HH/HV-rule labels (Kruskal–Wallis, montages, optional Sentinel-2 NDVI). |
 | 05 | `eos04_train.py` | 224/256/64 px patches + labels → `data/05_classification_training/models/EOS04_<size>_L2B/` | EfficientNet-B0 + SAR-feature MLP, 2-phase fine-tuning, class-weighted CE. |
 | 05 | `eos04_train_128.py` | 128 px patches → `data/05_classification_training/models/EOS04_128_L2B/` | Same recipe on finer patches. |
@@ -30,11 +30,13 @@ numbering (`00_input` holds the raw scenes and DEM ZIPs).
 ```
 PNG patch (224×224 after resize) ──► EfficientNet-B0 (ImageNet) ──► 1280-d ─┐
                                                                              ├─► concat ─► Dropout 0.3 ─► Linear 256 ─► Dropout 0.2 ─► Linear 3
-SAR features (z-scored, 4 or 9) ──► Linear 32 ─► BN+ReLU ─► Dropout ─► Linear 32 ─┘
+SAR features (z-scored, 4* or 9)──► Linear 32 ─► BN+ReLU ─► Dropout ─► Linear 32 ─┘
 ```
 
+\* Three varying statistics (HH, HV, HH/HV) plus RVI, which is constant for OPT1 and carries no information.
+
 * Phase 1 (epochs 1–20): backbone frozen, only the MLP and head are trained.
-* Phase 2 (from epoch 21): the last two EfficientNet blocks are unfrozen.
+* Phase 2 (from epoch 21): the last two EfficientNet blocks are unfrozen, and all trainable layers use 0.1 × LR.
 * Settings: AdamW, LR 1e-4, batch 16, 100 epochs.
 * Loss: inverse-frequency class weights.
 * Augmentation: horizontal/vertical flips and rotation.
@@ -47,7 +49,11 @@ HH/HV ratio in dB, applied to patch means in QGIS and per pixel in `generate_seg
 |---|---|
 | < 6.8 | Dense forest (strong volume scattering → high HV) |
 | 6.8 – 8.2 | Mix |
-| 8.2 – 12.3 | Urban (double bounce → high HH) |
+| 8.2 – 12.3 | Urban (mainly cultivated plain with settlements; lowest mean HH and HV of the three classes) |
 | ≥ 12.3 | Unclear (dropped) |
+
+These are the 256 px values. For the other patch sizes the two lower thresholds lie within 0.2 dB.
+Patches with less than 50 % valid pixels (70 % at 64 px) were discarded. No terrain-slope criterion
+was used. *Urban* should not be read as a built-up map.
 
 Layover and shadow pixels from the ISRO mask are excluded (value 255 in the segmentation masks).
